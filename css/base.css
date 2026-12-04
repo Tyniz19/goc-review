@@ -1,0 +1,96 @@
+/* ==========================================================
+   base.css - Nền tảng giao diện
+   Màu sắc, font chữ, reset. Muốn đổi "tông" cả web thì
+   chỉ cần sửa phần biến màu ở mục 1.
+   ========================================================== */
+
+/* ---------- 1. Biến màu (sửa ở đây là đổi cả web) ---------- */
+:root {
+    --color-bg: #f7f7f8;          /* nền trang */
+    --color-surface: #ffffff;     /* nền thẻ, ô nhập */
+    --color-text: #222222;        /* chữ chính */
+    --color-text-light: #6b6b6b;  /* chữ phụ, mô tả */
+    --color-border: #e3e3e6;      /* viền */
+    --color-primary: #ff5a5f;     /* màu nhấn chung (nút lọc đang chọn) */
+
+    --color-shopee: #ee4d2d;      /* nút Shopee (cam đỏ) */
+    --color-tiktok: #111111;      /* nút TikTok (đen) */
+
+    --radius: 10px;               /* độ bo góc */
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- 2. Reset ---------- */
+/* border-box: độ rộng ô đã gồm cả padding và viền, tính % chính xác hơn.
+   Rất quan trọng khi ta chia cột bằng float. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body,
+h1, h2, h3, h4, p, ul {
+    margin: 0;
+    padding: 0;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: 100%;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Thuộc tính hidden luôn thắng các quy tắc display khác */
+[hidden] {
+    display: none !important;
+}
+
+/* ---------- 3. Chữ & nền trang ---------- */
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;  /* chặn iPhone tự phóng chữ khi xoay ngang */
+}
+
+body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+h1 { font-size: 1.75rem; line-height: 1.2; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.1rem; }
+
+/* ---------- 4. Tiện ích ---------- */
+/* Xóa float: đặt class này vào khối cha chứa các phần tử float,
+   nếu không khối cha sẽ bị "xẹp" về chiều cao 0 */
+.clearfix::after {
+    content: "";
+    display: block;
+    clear: both;
+}

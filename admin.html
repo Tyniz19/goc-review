@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Quản lý sản phẩm</title>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <div class="container admin-wrap">
+
+        <!-- Đầu trang quản lý -->
+        <div class="admin-top clearfix">
+            <button type="button" id="btn-add" class="btn btn-primary">+ Thêm sản phẩm</button>
+            <h1 class="admin-title">Quản lý sản phẩm</h1>
+        </div>
+        <p class="admin-stats" id="admin-stats"></p>
+        <!-- Thanh trạng thái thay đổi chưa xuất -->
+        <div class="export-bar clearfix">
+            <div class="export-buttons">
+                <button type="button" class="btn btn-primary btn-small" id="btn-export">Xuất products.js</button>
+                <button type="button" class="btn btn-small" id="btn-reset">Hoàn tác về file gốc</button>
+            </div>
+            <p class="export-status" id="export-status"></p>
+        </div>
+
+        <!-- Tìm kiếm và lọc -->
+        <div class="admin-toolbar clearfix">
+            <div class="toolbar-item toolbar-search">
+                <input type="text" id="a-search" placeholder="Tìm theo tên hoặc mã...">
+            </div>
+            <div class="toolbar-item">
+                <select id="a-platform"></select>
+            </div>
+            <div class="toolbar-item">
+                <select id="a-category"></select>
+            </div>
+        </div>
+
+        <!-- Bảng sản phẩm -->
+        <div class="table-wrap">
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th>Ảnh</th>
+                        <th>Mã</th>
+                        <th>Sản phẩm</th>
+                        <th>Sàn</th>
+                        <th>Giá</th>
+                        <th>Nổi bật</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="product-rows"></tbody>
+            </table>
+        </div>
+        <p class="admin-empty" id="admin-empty" hidden>Không có sản phẩm nào khớp bộ lọc.</p>
+    </div>
+
+    <!-- ========== CỬA SỔ THÊM / SỬA (modal) ========== -->
+    <div class="modal" id="modal" hidden>
+        <div class="modal-box">
+            <div class="modal-head clearfix">
+                <button type="button" class="modal-close" id="modal-close" aria-label="Đóng">&times;</button>
+                <h2 id="modal-title">Thêm sản phẩm mới</h2>
+            </div>
+
+            <form id="product-form" class="admin-form" autocomplete="off">
+
+                <div class="field">
+                    <label for="f-code">Mã sản phẩm</label>
+                    <input type="text" id="f-code" placeholder="Ví dụ: A03">
+                    <p class="field-note" id="code-note"></p>
+                </div>
+
+                <div class="field">
+                    <label for="f-name">Tên sản phẩm</label>
+                    <input type="text" id="f-name" placeholder="Ví dụ: Quần jean ống rộng lưng cao">
+                </div>
+
+                <div class="field clearfix">
+                    <div class="field-half">
+                        <label for="f-category">Danh mục</label>
+                        <select id="f-category"></select>
+                    </div>
+                    <div class="field-half">
+                        <label for="f-subcategory">Danh mục con</label>
+                        <select id="f-subcategory"></select>
+                    </div>
+                </div>
+
+                <div class="field clearfix">
+                    <div class="field-half">
+                        <label for="f-platform">Nền tảng</label>
+                        <select id="f-platform"></select>
+                    </div>
+                    <div class="field-half">
+                        <label for="f-price">Giá tham khảo (0 = xem giá trên sàn)</label>
+                        <input type="number" id="f-price" min="0" value="0" inputmode="numeric">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="f-size">Size / số đo bạn mặc (không bắt buộc)</label>
+                    <input type="text" id="f-size" placeholder="Ví dụ: Mình mặc size L, hơi rộng một chút">
+                </div>
+
+                <div class="field">
+                    <label for="f-image">Link ảnh</label>
+                    <input type="text" id="f-image" placeholder="https://...">
+                </div>
+
+                <div class="field">
+                    <label for="f-review">Nhận xét ngắn</label>
+                    <textarea id="f-review" rows="3" placeholder="Khoảng 1 đến 2 câu"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="f-link">Link affiliate</label>
+                    <input type="text" id="f-link" placeholder="https://...">
+                </div>
+
+                <div class="field">
+                    <label class="check-label">
+                        <input type="checkbox" id="f-featured">
+                        Đặt làm sản phẩm Nổi bật (hiện ở đầu trang)
+                    </label>
+                </div>
+
+                <p class="form-error" id="form-error" hidden></p>
+
+                <div class="form-actions clearfix">
+                    <button type="submit" class="btn btn-primary">Lưu sản phẩm</button>
+                    <button type="button" class="btn" id="btn-cancel">Hủy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========== CỬA SỔ XUẤT FILE ========== -->
+    <div class="modal" id="export-modal" hidden>
+        <div class="modal-box">
+            <div class="modal-head clearfix">
+                <button type="button" class="modal-close" id="export-close" aria-label="Đóng">&times;</button>
+                <h2>Xuất products.js</h2>
+            </div>
+            <div class="admin-form">
+                <ol class="export-steps">
+                    <li>Bấm <strong>Copy</strong> (hoặc <strong>Tải về</strong>).</li>
+                    <li>Mở <code>data/products.js</code> trong VS Code, <strong>chọn hết (Ctrl + A)</strong> rồi dán đè.</li>
+                    <li>Lưu file (Ctrl + S), kiểm tra trang chính, rồi đẩy lên GitHub/Cloudflare.</li>
+                </ol>
+                <textarea id="export-text" class="export-text" rows="12" readonly></textarea>
+                <div class="form-actions clearfix">
+                    <button type="button" class="btn btn-primary" id="btn-copy">Copy</button>
+                    <button type="button" class="btn" id="btn-download">Tải về products.js</button>
+                </div>
+                <p class="field-note" id="copy-note"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="data/products.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+/* ==========================================================
+   components.css - Giao diện từng thành phần
+   Ô tìm kiếm, nút lọc, thẻ sản phẩm, nút mua hàng.
+   Màu lấy từ biến trong base.css.
+   ========================================================== */
+
+/* ---------- 1. Đầu trang & tiêu đề ---------- */
+.site-title {
+    color: var(--color-primary);
+}
+
+.site-tagline,
+.result-count,
+.copyright,
+.affiliate-note {
+    color: var(--color-text-light);
+}
+
+.affiliate-note,
+.copyright {
+    font-size: 0.85rem;
+}
+
+.site-footer {
+    border-top: 1px solid var(--color-border);
+}
+
+/* ---------- 2. Ô tìm kiếm ---------- */
+.search-box input {
+    padding: 12px 14px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: var(--color-primary);
+}
+
+/* ---------- 3. Nút lọc ---------- */
+.filter-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-light);
+}
+
+/* Nút nằm cạnh nhau bằng inline-block, tự xuống dòng khi hết chỗ */
+.filter-btn {
+    display: inline-block;
+    margin: 0 6px 6px 0;
+    padding: 7px 14px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.filter-btn:hover {
+    border-color: var(--color-primary);
+}
+
+/* Nút đang được chọn (JS sẽ thêm class "active") */
+.filter-btn.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+}
+
+/* ---------- 4. Thẻ sản phẩm ----------
+   Chiều cao các phần chữ được cố định để mọi thẻ cao bằng nhau,
+   tránh lỗi lệch hàng của float. */
+.product-card {
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+/* Khung ảnh vuông: padding-top 100% = cao bằng chiều rộng */
+.product-image-wrap {
+    position: relative;
+    padding-top: 100%;
+    background: #eeeeee;
+}
+
+.product-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Nhãn nằm đè lên ảnh */
+.badge-featured,
+.badge-platform {
+    position: absolute;
+    z-index: 2;
+    top: 8px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.badge-featured {
+    left: 8px;
+    background: #f5a623;
+}
+
+.badge-platform {
+    right: 8px;
+}
+
+.badge-shopee { background: var(--color-shopee); }
+.badge-tiktok { background: var(--color-tiktok); }
+
+.product-body {
+    padding: 10px;
+}
+
+.product-code,
+.product-category {
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;   /* quá dài thì hiện "..." */
+}
+
+/* Tên: tối đa 2 dòng */
+.product-name {
+    height: 2.7em;
+    margin: 4px 0;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    overflow: hidden;
+}
+
+.product-price {
+    margin-bottom: 4px;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+/* Nhận xét: tối đa 3 dòng */
+.product-review {
+    height: 4.2em;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--color-text-light);
+    overflow: hidden;
+}
+
+/* ---------- 5. Nút mua hàng ---------- */
+.btn-buy {
+    display: block;
+    padding: 10px;
+    border-radius: 8px;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: center;
+}
+
+.btn-buy:hover {
+    opacity: 0.88;
+}
+
+.btn-shopee { background: var(--color-shopee); }
+.btn-tiktok { background: var(--color-tiktok); }
+
+/* ---------- 6. Thông báo trống ---------- */
+.empty-message {
+    color: var(--color-text-light);
+}
+
+/* ---------- 7. Thẻ trong khu Nổi bật (bản gọn) ---------- */
+/* Ẩn nhận xét và dòng danh mục để thẻ thấp hơn */
+.featured-list .product-review,
+.featured-list .product-category {
+    display: none;
+}
+
+.featured-list .product-body {
+    padding: 8px;
+}
+
+.featured-list .product-name {
+    font-size: 0.88rem;
+}
+
+.featured-list .btn-buy {
+    padding: 8px;
+    font-size: 0.88rem;
+}
+
+/* Khu Nổi bật: cố định chiều cao để các thẻ bằng nhau */
+.featured-list .product-price {
+    height: 1.5em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.9rem;
+}
+
+/* Thẻ hẹp: chỉ hiện nhãn nền tảng, bỏ nhãn "Nổi bật" (vì cả khu đã là Nổi bật) */
+.featured-list .badge-featured {
+    display: none;
+}
+/* ---------- 8. Header dạng hồ sơ ---------- */
+.site-header {
+    background: #fff0f0;                    /* hồng rất nhạt */
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-avatar {
+    background: var(--color-primary);
+    color: #ffffff;
+    border: 3px solid #ffffff;
+    box-shadow: var(--shadow);
+}
+
+.profile-tag {
+    display: inline-block;
+    margin: 0 6px 6px 0;
+    padding: 5px 12px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* ---------- 9. Dòng size ---------- */
+.product-size {
+    height: 1.4em;
+    margin-bottom: 4px;
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Khu Nổi bật là bản gọn nên không hiện size */
+.featured-list .product-size {
+    display: none;
+}

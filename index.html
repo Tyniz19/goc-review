@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <!-- Dòng này bắt buộc để hiển thị đúng trên điện thoại -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Góc Review - Đồ mình đã mua & dùng thật</title>
+    <meta name="description" content="Tổng hợp những món đồ mình đã mua và review trên Shopee, TikTok Shop.">
+    <link rel="icon" href="images/favicon.png" type="image/png">
+
+    <!-- CSS: thứ tự quan trọng, file nạp sau có thể ghi đè file nạp trước -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+    <!-- ========== 1. ĐẦU TRANG ========== -->
+    <header class="site-header">
+        <div class="container clearfix">
+            <div class="header-avatar" id="header-avatar"></div>
+            <div class="header-info">
+                <h1 class="site-title" id="site-title">Góc Review</h1>
+                <p class="site-tagline" id="site-tagline"></p>
+                <div class="profile-tags" id="profile-tags"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- ========== KHU NỔI BẬT (JS sẽ đổ tối đa 6 món vào đây) ========== -->
+        <section class="featured-section" id="featured-section" hidden>
+            <h2 class="section-title">⭐ Nổi bật</h2>
+            <div class="featured-scroll">
+                <div id="featured-list" class="featured-list"></div>
+            </div>
+        </section>
+
+        <!-- ========== 2. KHU LỌC & TÌM KIẾM ========== -->
+        <section class="filter-section">
+
+            <!-- Ô tìm kiếm -->
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Tìm theo tên hoặc mã sản phẩm...">
+            </div>
+
+            <!-- Nút lọc theo nền tảng (JS sẽ tạo nút ở đây) -->
+            <div class="filter-group">
+                <span class="filter-label">Nền tảng:</span>
+                <div id="platform-filters"></div>
+            </div>
+
+            <!-- Nút lọc theo danh mục (JS sẽ tạo nút ở đây) -->
+            <div class="filter-group">
+                <span class="filter-label">Danh mục:</span>
+                <div id="category-filters"></div>
+            </div>
+
+            <!-- MỚI: Nút lọc danh mục con (mặc định ẩn, chỉ hiện khi chọn danh mục có con) -->
+            <div class="filter-group" id="subcategory-group" hidden>
+                <span class="filter-label">Loại:</span>
+                <div id="subcategory-filters"></div>
+            </div>
+
+            <!-- Hiển thị số kết quả -->
+            <p id="result-count" class="result-count"></p>
+        </section>
+
+        <!-- ========== 3. DANH SÁCH SẢN PHẨM ========== -->
+        <section class="product-section">
+            <!-- JS sẽ đổ các thẻ sản phẩm vào đây -->
+            <div id="product-list" class="product-list">
+                <article class="product-item">
+                    <div class="product-card">
+                        <div class="product-image-wrap">
+                            <img class="product-image" src="https://placehold.co/400x400?text=A01" alt="Thử">
+                            <span class="badge-featured">Nổi bật</span>
+                            <span class="badge-platform badge-shopee">Shopee</span>
+                        </div>
+                        <div class="product-body">
+                            <p class="product-code">Mã: A01</p>
+                            <p class="product-category">Quần áo › Quần jean</p>
+                            <h3 class="product-name">Quần jean ống rộng lưng cao</h3>
+                            <p class="product-price">189.000đ</p>
+                            <p class="product-review">Vải dày vừa phải, mặc không bị bí. Form ống rộng che khuyết điểm tốt.</p>
+                            <a class="btn-buy btn-shopee" href="#">Mua trên Shopee</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Thông báo khi không tìm thấy gì (mặc định ẩn) -->
+            <p id="empty-message" class="empty-message" hidden>
+                Không tìm thấy sản phẩm phù hợp. Bạn thử đổi từ khóa hoặc bộ lọc nhé!
+            </p>
+        </section>
+
+    </main>
+
+    <!-- ========== 4. CHÂN TRANG ========== -->
+    <footer class="site-footer">
+        <div class="container">
+            <p class="affiliate-note">
+                <strong>Thông báo minh bạch:</strong> Một số liên kết trên trang này là liên kết
+                tiếp thị (affiliate). Khi bạn mua hàng qua các liên kết đó, mình có thể nhận một
+                khoản hoa hồng nhỏ, và bạn không phải trả thêm bất kỳ chi phí nào.
+            </p>
+            <p class="copyright">&copy; <span id="current-year"></span> <span id="footer-name">Góc Review</span></p>
+        </div>
+    </footer>
+
+    <!-- ========== SCRIPT ========== -->
+    <!-- Thứ tự nạp rất quan trọng: file nào được dùng bởi file khác thì phải nạp trước -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="data/products.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

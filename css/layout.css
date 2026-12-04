@@ -1,0 +1,202 @@
+/* ==========================================================
+   layout.css - Bố cục trang
+   Chỉ dùng float, inline-block, position, margin, padding.
+   KHÔNG dùng Flexbox hay Grid.
+   ========================================================== */
+
+/* ---------- 1. Khung nội dung ----------
+   Căn giữa trang, giới hạn độ rộng tối đa trên màn hình lớn.
+   margin: 0 auto  ->  hai bên tự chia đều, khối nằm giữa. */
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 12px;
+}
+
+/* ---------- 2. Đầu trang ---------- */
+
+.site-header {
+    padding: 22px 0 18px;
+    text-align: center;
+}
+
+.header-avatar {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 10px;
+    overflow: hidden;
+    border-radius: 50%;
+    line-height: 84px;       /* căn chữ cái giữa vòng tròn */
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.header-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.site-tagline {
+    margin-top: 6px;
+}
+
+.profile-tags {
+    margin-top: 10px;
+}
+
+/* Từ 600px: ảnh nằm bên trái, chữ căn trái bên phải */
+@media (min-width: 600px) {
+    .site-header {
+        text-align: left;
+        padding: 28px 0 24px;
+    }
+    .header-avatar {
+        float: left;
+        margin: 0 20px 0 0;
+        width: 100px;
+        height: 100px;
+        line-height: 100px;
+    }
+    .header-info {
+        overflow: hidden;    /* khối chữ ôm phần còn lại bên phải ảnh */
+        padding-top: 4px;
+    }
+}
+/* ---------- 3. Khu lọc & tìm kiếm ---------- */
+.filter-section {
+    padding: 8px 0 12px;
+}
+
+.search-box {
+    margin-bottom: 12px;
+}
+
+.search-box input {
+    width: 100%;
+}
+
+/* Mỗi nhóm lọc: nhãn ở trên, các nút nằm bên dưới */
+.filter-group {
+    margin-bottom: 10px;
+}
+
+.filter-label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.result-count {
+    margin-top: 4px;
+}
+
+/* ---------- 4. Lưới sản phẩm bằng float ----------
+   Mỗi thẻ rộng theo %, float: left để xếp cạnh nhau.
+   Cách tạo khoảng cách giữa các thẻ không dùng gap:
+   - .product-list kéo lệch ra hai bên bằng margin âm (-6px)
+   - mỗi .product-item có padding 6px
+   Kết quả: giữa hai thẻ cách 12px, mép ngoài vẫn thẳng với khung. */
+.product-list {
+    margin: 0 -6px;
+}
+
+/* Xóa float để khối cha ôm đúng chiều cao các thẻ con */
+.product-list::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+.product-item {
+    float: left;
+    width: 50%;            /* điện thoại: 2 cột */
+    padding: 6px;
+}
+
+.empty-message {
+    padding: 40px 0;
+    text-align: center;
+}
+
+/* ---------- 5. Chân trang ---------- */
+.site-footer {
+    margin-top: 30px;
+    padding: 20px 0;
+    text-align: center;
+}
+
+.affiliate-note {
+    margin-bottom: 8px;
+}
+
+/* ---------- 6. Responsive ----------
+   Màn hình càng rộng thì càng nhiều cột. */
+
+/* Máy tính bảng: từ 600px, 3 cột */
+@media (min-width: 600px) {
+    .product-item {
+        width: 33.3333%;
+    }
+    h1 {
+        font-size: 2rem;
+    }
+}
+
+/* Màn hình lớn: từ 900px, 4 cột */
+@media (min-width: 900px) {
+    .product-item {
+        width: 25%;
+    }
+}
+
+/* ---------- 7. Khu nổi bật: một hàng cuộn ngang ----------
+   .featured-scroll  : khung có thanh cuộn ngang
+   .featured-list    : dải dài chứa các thẻ, KHÔNG cho xuống dòng
+   .featured-list .product-item : inline-block thay vì float */
+.featured-section {
+    margin-bottom: 8px;
+    padding-top: 4px;
+}
+
+.section-title {
+    margin-bottom: 8px;
+}
+
+.featured-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -12px;        /* tràn ra sát mép màn hình */
+    padding: 0 12px 8px;    /* đệm lại đúng bằng phần vừa kéo ra, để thẻ đầu thẳng hàng với lề */
+}
+
+.featured-list {
+    white-space: nowrap;                 /* không xuống dòng */
+    font-size: 0;                        /* xóa khe hở giữa các inline-block */
+}
+
+.featured-list .product-item {
+    float: none;
+    display: inline-block;
+    vertical-align: top;
+    width: 150px;                        /* điện thoại: thẻ nhỏ gọn */
+    padding: 6px;
+    white-space: normal;                 /* chữ trong thẻ vẫn xuống dòng bình thường */
+    font-size: 1rem;                     /* trả lại cỡ chữ đã bị font-size: 0 xóa */
+}
+
+@media (min-width: 600px) {
+    .featured-list .product-item {
+        width: 190px;
+    }
+}
+
+@media (min-width: 900px) {
+    .featured-scroll {
+        margin: 0 -6px;
+        padding: 0 6px 8px;
+    }
+    .featured-list .product-item {
+        width: 220px;
+    }
+}
